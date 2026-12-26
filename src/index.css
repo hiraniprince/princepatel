@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090b;
+  --color-surface: #0f0f12;
+  --color-elevated: #15151a;
+  --color-bone: #f0ece4;
+  --color-bone-muted: #a6a19a;
+  --color-bone-dim: #736f69;
+  --color-copper: #d47c3e;
+  --color-copper-light: #e79e66;
+  --color-rule: rgba(240, 236, 228, 0.12);
+  --color-rule-strong: rgba(240, 236, 228, 0.24);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(212, 124, 62, 0.18);
+    overflow-x: clip;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 84px;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: rgba(212, 124, 62, 0.35);
+    color: #f7f4ee;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 1.5px solid var(--color-copper-light);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle studio film grain texture overlay — pure CSS/SVG, zero image requests */
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Architectural hairline grid backdrop for subtle depth */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(240, 236, 228, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 236, 228, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+@media (max-width: 768px) {
+  .architectural-grid {
+    background-size: 56px 56px;
+  }
+}
+
+/* VengeanceUI-inspired subtle border beam sweep (GPU-only conic rotation) */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-copper::before,
+.border-beam-titanium::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam-spin 6.5s linear infinite;
+}
+
+.border-beam-copper::before {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 68%,
+    rgba(212, 124, 62, 0.78) 84%,
+    rgba(240, 236, 228, 0.45) 92%,
+    transparent 100%
+  );
+}
+
+.border-beam-titanium::before {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 68%,
+    rgba(52, 211, 153, 0.75) 84%,
+    rgba(226, 232, 240, 0.55) 92%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-copper::before,
+  .border-beam-titanium::before {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(240, 236, 228, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 124, 62, 0.55);
+}
+
+/* Subtle vignette so the 3D scene blends organically into the obsidian canvas */
+.hero-vignette {
+  background:
+    radial-gradient(circle at 68% 48%, transparent 18%, rgba(9, 9, 11, 0.52) 62%, #09090b 96%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, transparent 18%, transparent 78%, #09090b 100%);
+}

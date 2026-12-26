@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local backups, private working docs & unused raw photos
+_backups/
+docs/
+Website_Quality_Skills_Guide.pdf
+src/assets/prince-portrait-0.jpg
+src/assets/prince-avatar-3d.jpg
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
